@@ -17,11 +17,12 @@ table, marked "no", and the next step builds on the last one that did.
 
 | # | change | why I expected it to help | config | fold 0 | fold 1 | fold 2 | fold 3 | out-of-fold | kept? |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | | | | | | yes |
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
+| 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | 0.1736 | 0.1810 | 0.2342 | 0.1816 | 0.1968 | yes |
+| 1 | lr 1e-3 (config) | smaller steps, the curves were noisy | `onfigs/lr1e-3.yaml` | 0.1786 | 0.1935 | 0.2344 | 0.1787 | 0.1992 | no |
+| 2 | max_shift 32| better spatial invariance and regularization | `configs/max_shift_32` | 0.1753 | 0.1799 | 0.2304 | 0.1762 | 0.1941 | yes |
 | 3 | | | | | | | | | |
 | 4 | | | | | | | | | |
+| 5 | | | | | | | | | |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
