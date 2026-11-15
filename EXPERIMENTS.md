@@ -20,9 +20,14 @@ table, marked "no", and the next step builds on the last one that did.
 | 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | 0.1736 | 0.1810 | 0.2342 | 0.1816 | 0.1968 | yes |
 | 1 | lr 1e-3 (config) | smaller steps, the curves were noisy | `onfigs/lr1e-3.yaml` | 0.1786 | 0.1935 | 0.2344 | 0.1787 | 0.1992 | no |
 | 2 | max_shift 32| better spatial invariance and regularization | `configs/max_shift_32` | 0.1753 | 0.1799 | 0.2304 | 0.1762 | 0.1941 | yes |
-| 3 | | | | | | | | | |
-| 4 | | | | | | | | | |
-| 5 | | | | | | | | | |
+| 3 | dropout 0.3 | reduce overfitting via network regularization | `configs/dropout3` | 0.1811 | 0.1852 | 0,2289 | 0.1726 | 0.1946 | no |
+| 4 | 16 epoch | more time to learn the heavily augmented data | `configs/epoch16` | 0.1727 | 0.1857 | 0.2256 | 0.1717 | 0.1917 | yes |
+| 5 |  |  |  |  |  |  |  |  |  |
+| 6 |  |  |  |  |  |  |  |  |  |
+| 7 |  |  |  |  |  |  |  |  |  |
+| 8 |  |  |  |  |  |  |  |  |  |
+| 9 |  |  |  |  |  |  |  |  |  |
+|10 |  |  |  |  |  |  |  |  |  |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
