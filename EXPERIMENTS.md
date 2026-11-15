@@ -22,7 +22,7 @@ table, marked "no", and the next step builds on the last one that did.
 | 2 | max_shift 32| better spatial invariance and regularization | `configs/max_shift_32` | 0.1753 | 0.1799 | 0.2304 | 0.1762 | 0.1941 | yes |
 | 3 | dropout 0.3 | reduce overfitting via network regularization | `configs/dropout3` | 0.1811 | 0.1852 | 0,2289 | 0.1726 | 0.1946 | no |
 | 4 | 16 epoch | more time to learn the heavily augmented data | `configs/epoch16` | 0.1727 | 0.1857 | 0.2256 | 0.1717 | 0.1917 | yes |
-| 5 |  |  |  |  |  |  |  |  |  |
+| 5 | weight_decay 0.2 | stronger weight penalization and improve model generalization | `configs/weight_decay_2` | 0.1659 | 0.1835 | 0.2255 | 0.1743 | 0.1907 | yes |
 | 6 |  |  |  |  |  |  |  |  |  |
 | 7 |  |  |  |  |  |  |  |  |  |
 | 8 |  |  |  |  |  |  |  |  |  |
