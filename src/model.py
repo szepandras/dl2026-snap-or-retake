@@ -11,6 +11,28 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 
+class ResidualBlock(nn.Module):
+    def __init__(self, c_in: int, c_out: int, stride: int = 1):
+        super().__init__()
+        self.shortcut = nn.Sequential()
+        if stride != 1 or c_in != c_out:
+            self.shortcut = nn.Sequential(
+                nn.Conv2d(c_in, c_out, kernel_size=1, stride=stride, bias=False),
+                nn.BatchNorm2d(c_out)
+            )
+        
+        self.block = nn.Sequential(
+            nn.Conv2d(c_in, c_out, kernel_size=3, stride=stride, padding=1, bias=False),
+            nn.BatchNorm2d(c_out),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(c_out, c_out, kernel_size=3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(c_out),
+        )
+        self.relu = nn.ReLU(inplace=True)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.relu(self.block(x) + self.shortcut(x))
+
 
 def conv_block(c_in: int, c_out: int, stride: int = 1, kernel: int = 3) -> nn.Sequential:
     """Convolution, BatchNorm, ReLU. No bias in the convolution: the norm would subtract it again."""
@@ -40,8 +62,10 @@ class SmallCNN(nn.Module):
                  dropout: float = 0.0, prior: float = 0.5):
         super().__init__()
         layers = [conv_block(1, widths[0], stride=stem_stride, kernel=stem_kernel)]
-        for c_in, c_out in zip(widths[:-1], widths[1:], strict=True):
-            layers += [conv_block(c_in, c_out), nn.MaxPool2d(2)]
+        curr_channels = widths[0]
+        for c_out in widths[1:]:
+            layers += [ResidualBlock(curr_channels, c_out), nn.MaxPool2d(2)]
+            curr_channels = c_out
         self.features = nn.Sequential(*layers)
         self.drop = nn.Dropout(dropout)
         self.head = nn.Linear(2 * widths[-1], 1)
@@ -53,7 +77,7 @@ class SmallCNN(nn.Module):
         # predicts the training mean instead of 0.5.
         for m in self.modules():
             if isinstance(m, nn.Conv2d):
-                nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="relu")
+                nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="relu") 
         p = min(max(float(prior), 1e-3), 1 - 1e-3)
         nn.init.normal_(self.head.weight, std=1e-3)
         nn.init.constant_(self.head.bias, math.log(p / (1 - p)))
