@@ -19,16 +19,16 @@ table, marked "no", and the next step builds on the last one that did.
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | 0.1736 | 0.1810 | 0.2342 | 0.1816 | 0.1968 | yes |
 | 1 | lr 1e-3 (config) | smaller steps, the curves were noisy | `configs/lr1e-3.yaml` | 0.1786 | 0.1935 | 0.2344 | 0.1787 | 0.1992 | no |
-| 2 | ResNet18 | ? | `configs/resnet18.yaml` | 0.1313 | 0.1298 | 0.1807 | 0.1440 | 0.1509 | yes |
-| 3 | image size 768 |  | `configs/resnet18_768.yaml` | 0.1282 | 0.1304 | 0.1656 |  0.1377 | 0.1434 | yes |
-| 4 | 16 epochs |  | `configs/resnet18_16epoch.yaml` | 0.1436 | 0.1211 | 0.1537 | 0.1407 | 0.1420 | no |
-| 5 | freeze backbone |  | `configs/resnet18_freeze_backbone.yaml` | 0.2036 | 0.1768 | 0.1849 | 0.1796 | 0.1860 | no |
-| 6 | freeze trunk |  | `configs/resnet18_freeze_trunk.yaml` | 0.1449 | 0.1235 | 0.1418 | 0.1279 | 0.1351 | yes |
-| 7 | pretrained: false |  | `configs/resnet18_not_pretrained.yaml` | 0.1549 | 0.1807 | 0.2211 | 0.1723 | 0.1862 | no |
-|  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |
+| 2 | resnet18 | ? | `configs/resnet18.yaml` | 0.1313 | 0.1298 | 0.1807 | 0.1440 | 0.1509 | yes |
+| 3 | image size 768 | ? | `configs/resnet18_768.yaml` | 0.1282 | 0.1304 | 0.1656 |  0.1377 | 0.1434 | yes |
+| 4 | 16 epochs | ? | `configs/resnet18_16epoch.yaml` | 0.1436 | 0.1211 | 0.1537 | 0.1407 | 0.1420 | no |
+| 5 | freeze backbone | ? | `configs/resnet18_freeze_backbone.yaml` | 0.2036 | 0.1768 | 0.1849 | 0.1796 | 0.1860 | no |
+| 6 | freeze trunk | ? | `configs/resnet18_freeze_trunk.yaml` | 0.1449 | 0.1235 | 0.1418 | 0.1279 | 0.1351 | yes |
+| 7 | pretrained: false | ? | `configs/resnet18_not_pretrained.yaml` | 0.1549 | 0.1807 | 0.2211 | 0.1723 | 0.1862 | no |
+| 8 | convnext_tiny | ? | `configs/convnext_tiny.yaml` | 0.1402 | 0.1332 | 0.1308 | 0.1256 | 0.1317 | ? |
+|  | efficientnet_b0 |  |  |  |  |  |  |  |  |
+|  | resnet34 |  |  |  |  |  |  |  |  |
+|  | resnet50 |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |

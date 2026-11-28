@@ -72,8 +72,11 @@ def split_backbone(arch: str, pretrained: bool) -> tuple[nn.Module, nn.Module, i
     net = getattr(models, arch)(weights="DEFAULT" if pretrained else None)   # None: random weights
     if arch.startswith("resnet"):
         trunk = nn.Sequential(net.conv1, net.bn1, net.relu, net.maxpool,
-                              net.layer1, net.layer2, net.layer3)                                       # TODO 1: the input block, then layer1, layer2, layer3
-        return trunk, net.layer4, net.fc.in_features                                                    # TODO 2: the tail (layer4) and its output width
+                              net.layer1, net.layer2, net.layer3)
+        return trunk, net.layer4, net.fc.in_features
+    if arch.startswith(("efficientnet", "convnext")):
+        trunk = nn.Sequential(*list(net.features[:-1]))
+        return trunk, net.features[-1], net.classifier[-1].in_features
     raise ValueError(f"unknown backbone {arch!r}")
 
 
@@ -85,31 +88,30 @@ class PretrainedCNN(nn.Module):
         super().__init__()
         self.trunk, self.tail, width = split_backbone(arch, pretrained)
         self.drop = nn.Dropout(dropout)
-        self.head = nn.Linear(2 * width, 1)                                                             # TODO 3: [mean | max] of `width` channels in, 1 out
+        self.head = nn.Linear(2 * width, 1)
         self.register_buffer("rgb_mean", torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1))
         self.register_buffer("rgb_std", torch.tensor(IMAGENET_STD).view(1, 3, 1, 1))
-                                                                                                        # TODO 4: two buffers, rgb_mean and rgb_std, from IMAGENET_MEAN and IMAGENET_STD, shape (1, 3, 1, 1)
 
         # the head starts as SmallCNN's does: the untrained network predicts the training mean
         p = min(max(float(prior), 1e-3), 1 - 1e-3)
         nn.init.normal_(self.head.weight, std=1e-3)
         nn.init.constant_(self.head.bias, math.log(p / (1 - p)))
         self.frozen = {"none": [], "trunk": [self.trunk],
-                       "backbone": [self.trunk, self.tail]}[freeze]                                    # TODO 7: lists of parts
+                       "backbone": [self.trunk, self.tail]}[freeze]
         for part in self.frozen:
-            part.requires_grad_(False)                                                                 # TODO 8: no gradient for this part
+            part.requires_grad_(False)
                 
     def train(self, mode: bool = True) -> "PretrainedCNN":
         super().train(mode)
         for part in self.frozen:
             part.eval()
-        return self                                                                                     # TODO 9: frozen parts back to eval mode
+        return self
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # x: (N, 1, H, W) grey photographs in [0, 1], as Photos returns them
-        x = (x.expand(-1, 3, -1, -1) - self.rgb_mean) / self.rgb_std                                    # TODO 5: three channels, standardised like ImageNet
+        x = (x.expand(-1, 3, -1, -1) - self.rgb_mean) / self.rgb_std
         f = self.tail(self.trunk(x))
-        f = torch.cat([f.mean((2, 3)), f.amax((2, 3))], dim=1)                                          # TODO 6: mean and max over the positions, side by side
+        f = torch.cat([f.mean((2, 3)), f.amax((2, 3))], dim=1)
         return self.head(self.drop(f)).squeeze(1)
 
 def build_model(cfg: dict, prior: float = 0.5, pretrained: bool = True) -> nn.Module:
