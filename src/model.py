@@ -75,8 +75,7 @@ def split_backbone(arch: str, pretrained: bool) -> tuple[nn.Module, nn.Module, i
                               net.layer1, net.layer2, net.layer3)
         return trunk, net.layer4, net.fc.in_features
     if arch.startswith(("efficientnet", "convnext")):
-        trunk = nn.Sequential(*list(net.features[:-1]))
-        return trunk, net.features[-1], net.classifier[-1].in_features
+        return net.features[:6], net.features[6:], net.classifier[-1].in_features
     raise ValueError(f"unknown backbone {arch!r}")
 
 

@@ -26,9 +26,9 @@ table, marked "no", and the next step builds on the last one that did.
 | 6 | freeze trunk | adapt the higher-level stage and head without breaking early features | `configs/resnet18_freeze_trunk.yaml` | 0.1449 | 0.1235 | 0.1418 | 0.1279 | 0.1351 | yes |
 | 7 | resnet34 | deeper residual capacity than resnet18 | `configs/resnet34.yaml` | 0.1363 | 0.1308 | 0.1357 | 0.1283 | 0.1327 | yes |
 | 8 | resnet50 | deeper residual capacity than resnet34 | `configs/resnet50.yaml` | 0.1366 | 0.1302 | 0.1333 | 0.1203 | 0.1295 | yes |
-| 9 | convnext_tiny | modern conv blocks and larger receptive fields might capture different spatial patterns than resnet | `configs/convnext_tiny.yaml` | 0.1402 | 0.1332 | 0.1308 | 0.1256 | 0.1317 | no |
+| 9 | convnext_tiny | modern conv blocks and larger receptive fields might capture different spatial patterns than resnet | `configs/convnext_tiny.yaml` | 0.1398 | 0.1312 | 0.1319 | 0.1230 | 0.1308 | no |
 | 10 | efficientnet_b0 | lightweight scaling architecture that fits VRAM easily while remaining fast | `configs/efficientnet_b0.yaml` | 0.1495 | 0.1522 | 0.1506 | 0.1596 | 0.1535 | no |
 
 
 **Selected submission:** step 8, `submissions/resnet50.csv`, public RMSE 0.14856,
-checkpoint `<path or link>`.
+checkpoint: https://bmeedu-my.sharepoint.com/:f:/r/personal/szepandras_edu_bme_hu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fszepandras%5Fedu%5Fbme%5Fhu%2FDocuments%2Fdl2026%2Fresnet50&share=cgrwabfro0AYQ4W%2D0jsIDtkFEgUDrjsyPcS%2DiUU2sY1fyxDAgA.
